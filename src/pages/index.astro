@@ -5,10 +5,11 @@ import { Icon } from "astro-icon/components";
 import avatar from "@/assets/avatar.jpg";
 import PostCard from "@/components/blog/PostCard.astro";
 import FormattedDate from "@/components/FormattedDate.astro";
+import NewsletterCard from "@/components/NewsletterCard.astro";
 import Terminal from "@/components/Terminal.astro";
 import YouTubeSection from "@/components/YouTubeSection.astro";
 import { getAllPosts, getUniqueTagsWithCount } from "@/data/post";
-import { focusAreas, roles, socialLinks, threatModel, toolbox } from "@/data/profile";
+import { contactEmail, focusAreas, roles, socialLinks, threatModel, toolbox } from "@/data/profile";
 import { projects } from "@/data/projects";
 import PageLayout from "@/layouts/Base.astro";
 import { siteConfig } from "@/site.config";
@@ -162,6 +163,9 @@ const sevClass = {
 		}
 	</dl>
 
+	<!-- newsletter -->
+	<div class="mb-16 sm:mb-20" data-reveal><NewsletterCard /></div>
+
 	<!-- latest posts -->
 	{
 		featured && (
@@ -308,6 +312,10 @@ const sevClass = {
 				<a class="btn btn-primary" href={socialLinks.github.url} rel="noreferrer" target="_blank">GitHub</a>
 				<a class="btn btn-ghost" href={socialLinks.youtube.url} rel="noreferrer" target="_blank">YouTube</a>
 				<a class="btn btn-ghost" href={socialLinks.linkedin.url} rel="noreferrer" target="_blank">LinkedIn</a>
+				<a class="btn btn-ghost" href={`mailto:${contactEmail}`}>
+					<Icon aria-hidden="true" class="h-5 w-5" name="tabler:mail" />
+					Email
+				</a>
 				<a class="btn btn-ghost" href="/rss.xml">RSS</a>
 			</div>
 		</div>
@@ -317,6 +325,7 @@ const sevClass = {
 				<div>github&nbsp;&nbsp;→ <a class="term-link" href={socialLinks.github.url} rel="noreferrer" target="_blank">github.com/datntpro</a></div>
 				<div>youtube → <a class="term-link" href={socialLinks.youtube.url} rel="noreferrer" target="_blank">youtube.com/{socialLinks.youtube.handle}</a></div>
 				<div>linkedin → <a class="term-link" href={socialLinks.linkedin.url} rel="noreferrer" target="_blank">linkedin.com/in/{socialLinks.linkedin.handle}</a></div>
+				<div>email&nbsp;&nbsp;→ <a class="term-link" href={`mailto:${contactEmail}`}>{contactEmail}</a></div>
 				<div>rss&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ <a class="term-link" href="/rss.xml">/rss.xml</a></div>
 				<div class="text-muted"># gõ "help" để xem lệnh · psst… thử ↑↑↓↓←→←→BA</div>
 			</Terminal>

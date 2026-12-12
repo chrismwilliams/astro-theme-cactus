@@ -1,7 +1,7 @@
 ---
 import { getImage } from "astro:assets";
 import avatar from "@/assets/avatar.jpg";
-import { socialLinks } from "@/data/profile";
+import { contactEmail, socialLinks } from "@/data/profile";
 import { siteConfig } from "@/site.config";
 
 interface Props {
@@ -26,6 +26,7 @@ const personId = new URL("/#person", site).href;
 const person = {
 	"@id": personId,
 	"@type": "Person",
+	email: `mailto:${contactEmail}`,
 	image: new URL(avatarImg.src, site).href,
 	jobTitle: "Security Engineer",
 	knowsAbout: ["Application Security", "DevSecOps", "Web Security"],

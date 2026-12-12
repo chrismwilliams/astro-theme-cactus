@@ -19,6 +19,9 @@ export const siteConfig: SiteConfig = {
 	lang: "vi",
 	// Meta property, found in src/components/BaseHead.astro L:42
 	ogLocale: "vi_VN",
+	// Newsletter qua Buttondown: điền username (https://buttondown.com/<username>) vào đây, MỘT chỗ duy nhất.
+	// Form POST tới https://buttondown.com/api/emails/embed-subscribe/<username>
+	newsletter: { buttondownUsername: "datntwork" },
 	// Determines whether to show the logo in the templates header
 	showLogo: true,
 	// Date.prototype.toLocaleDateString() parameters, found in src/utils/date.ts.

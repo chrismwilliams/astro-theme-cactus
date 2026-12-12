@@ -1,0 +1,64 @@
+---
+import { Icon } from "astro-icon/components";
+import { newsletterAction, newsletterPage } from "@/utils/newsletter";
+---
+
+<section class="card nl relative overflow-hidden p-6 sm:p-10" aria-labelledby="nl-h" data-nl data-nl-page={newsletterPage}>
+	<div aria-hidden="true" class="nl-glow pointer-events-none absolute inset-0"></div>
+	<div class="relative flex flex-col gap-5 md:flex-row md:items-center md:gap-10">
+		<div class="min-w-0 md:flex-1">
+			<p class="eyebrow flex items-center gap-2">
+				<Icon aria-hidden="true" class="text-accent-strong h-4 w-4" name="tabler:mail-fast" />
+				newsletter · mỗi thứ 7
+			</p>
+			<h2 class="text-accent-2 mt-2.5 text-[clamp(1.5rem,6.5vw,2.1rem)] leading-tight font-bold tracking-tight" id="nl-h">
+				Mỗi thứ 7, một bài về AI agent và công ty một người
+			</h2>
+			<p class="text-muted mt-3 max-w-lg text-sm sm:text-base">
+				Ghi chép thực chiến mình vừa thử trong tuần, gửi thẳng vào hộp thư. Không spam, huỷ bất cứ lúc nào.
+			</p>
+		</div>
+
+		<div class="min-w-0 md:w-[22rem] md:shrink-0">
+			<form action={newsletterAction} class="nl-form flex flex-col gap-2.5 sm:flex-row" data-nl-form method="post" novalidate target="popupwindow">
+				<label class="sr-only" for="nl-email">Địa chỉ email</label>
+				<input
+					autocomplete="email"
+					class="border-line bg-global-bg focus:border-accent h-11 w-full min-w-0 shrink-0 rounded-xl border px-3.5 text-sm outline-none sm:w-auto sm:flex-1"
+					id="nl-email"
+					name="email"
+					placeholder="ban@email.com"
+					required
+					type="email"
+				/>
+				<input name="embed" type="hidden" value="1" />
+				<button class="btn btn-primary !h-11 shrink-0" type="submit">Đăng ký</button>
+			</form>
+			<p class="nl-thanks text-accent-strong hidden items-start gap-2 text-sm font-medium" data-nl-thanks role="status" tabindex="-1">
+				<Icon aria-hidden="true" class="mt-0.5 h-5 w-5 shrink-0" name="tabler:circle-check" />
+				<span>Cảm ơn bạn! Hoàn tất ở cửa sổ vừa mở (nếu có CAPTCHA), rồi bấm link trong email xác nhận.</span>
+			</p>
+			<p class="hidden items-start gap-2 text-sm font-medium text-red-600 dark:text-red-400" data-nl-error role="alert">
+				<Icon aria-hidden="true" class="mt-0.5 h-5 w-5 shrink-0" name="tabler:alert-circle" />
+				<span data-nl-error-text></span>
+			</p>
+			<p class="text-muted mt-2.5 flex items-start gap-1.5 text-xs">
+				<Icon aria-hidden="true" class="mt-px h-3.5 w-3.5 shrink-0" name="tabler:lock" />
+				<span>Chỉ dùng email để gửi bài. Không chia sẻ cho ai.</span>
+			</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.nl-glow {
+		background:
+			radial-gradient(60% 90% at 100% 0%, color-mix(in oklab, var(--color-accent) 16%, transparent), transparent 70%),
+			radial-gradient(45% 70% at 0% 100%, color-mix(in oklab, var(--color-accent) 8%, transparent), transparent 70%);
+	}
+</style>
+
+<script>
+	import { initNewsletterForms } from "@/utils/newsletter-client";
+	initNewsletterForms();
+</script>

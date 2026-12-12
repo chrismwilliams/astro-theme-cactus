@@ -13,6 +13,9 @@ export const socialLinks = {
 	},
 } as const;
 
+/** Email liên hệ, dùng cho mailto và JSON-LD (không nằm trong socialLinks vì sameAs chỉ nhận URL profile). */
+export const contactEmail = "hi@datnt.work";
+
 /**
  * Featured video on the home page: the id from youtube.com/watch?v=<id>.
  * Leave empty to show a channel card instead.

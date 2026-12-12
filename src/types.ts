@@ -5,6 +5,8 @@ export interface SiteConfig {
 	};
 	description: string;
 	lang: string;
+	/** Newsletter (Buttondown). Để username rỗng thì form hiện thông báo chưa cấu hình. */
+	newsletter: { buttondownUsername: string };
 	ogLocale: string;
 	showLogo: boolean;
 	title: string;

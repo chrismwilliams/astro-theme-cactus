@@ -1,4 +1,6 @@
 ---
+import { newsletterAction, newsletterPage } from "@/utils/newsletter";
+
 interface Props {
 	variant?: "sidebar" | "inline";
 }
@@ -9,31 +11,42 @@ const { variant = "sidebar" } = Astro.props;
 	class:list={["card p-5", variant === "inline" && "sm:p-7"]}
 	id="newsletter"
 	aria-labelledby="newsletter-h"
+	data-nl
+	data-nl-page={newsletterPage}
 >
 	<h2 class="text-accent-2 font-mono text-sm font-bold" id="newsletter-h">📬 Newsletter</h2>
 	<p class="text-muted mt-1 text-sm">
 		{variant === "inline" ? "Thích bài này? Nhận email khi có bài mới." : "1 email mỗi bài mới. Không spam."}
 	</p>
 	<form
+		action={newsletterAction}
 		class:list={["mt-3 flex flex-col gap-2.5", variant === "inline" && "sm:flex-row"]}
-		data-newsletter-form
+		data-nl-form
+		method="post"
+		novalidate
+		target="popupwindow"
 	>
 		<label class="sr-only" for={`newsletter-email-${variant}`}>Email</label>
 		<input
 			class:list={["border-line bg-global-bg focus:border-accent h-10 rounded-xl border px-3 text-sm outline-none", variant === "inline" && "sm:flex-1"]}
 			id={`newsletter-email-${variant}`}
+			name="email"
 			placeholder="you@email.com"
 			required
 			type="email"
 		/>
+		<input name="embed" type="hidden" value="1" />
 		<button class="btn btn-primary" type="submit">Subscribe</button>
 	</form>
+	<p class="text-accent-strong mt-3 hidden items-start gap-2 text-sm font-medium" data-nl-thanks role="status" tabindex="-1">
+		Cảm ơn bạn! Hoàn tất ở cửa sổ vừa mở (nếu có CAPTCHA), rồi bấm link trong email xác nhận.
+	</p>
+	<p class="mt-3 hidden text-sm font-medium text-red-600 dark:text-red-400" data-nl-error role="alert">
+		<span data-nl-error-text></span>
+	</p>
 </section>
 
 <script>
-	import { shake } from "@/utils/motion";
-	// "no" shake on the field the browser rejected
-	document.querySelectorAll<HTMLFormElement>("[data-newsletter-form]").forEach((form) => {
-		form.querySelector("input")?.addEventListener("invalid", (e) => shake(e.target as Element));
-	});
+	import { initNewsletterForms } from "@/utils/newsletter-client";
+	initNewsletterForms();
 </script>
