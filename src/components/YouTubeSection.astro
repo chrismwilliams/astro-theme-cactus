@@ -1,5 +1,6 @@
 ---
 import { featuredVideo, socialLinks } from "@/data/profile";
+import ArtA from "./yt-art/ArtA.astro";
 
 const { url, handle } = socialLinks.youtube;
 const subscribeUrl = `${url}?sub_confirmation=1`;
@@ -22,7 +23,7 @@ const videoId = /^[\w-]{11}$/.test(featuredVideo.id) ? featuredVideo.id : "";
 			Xem mình làm,<br />không chỉ đọc.
 		</h2>
 		<p class="text-muted mb-6">
-			Demo tool, walkthrough lỗ hổng và ghi chú kỹ thuật dạng video trên kênh
+			Demo tool, walkthrough lỗ hổng và ghi chú kỹ thuật dạng video trên kênh{" "}
 			<b class="text-accent-2">{handle}</b>.
 		</p>
 		<div class="flex flex-wrap gap-2.5">
@@ -66,13 +67,7 @@ const videoId = /^[\w-]{11}$/.test(featuredVideo.id) ? featuredVideo.id : "";
 					rel="noreferrer"
 					target="_blank"
 				>
-					<span class="absolute inset-x-4 top-3 truncate font-mono text-[11px] text-teal-200/70 sm:start-5 sm:top-5 sm:text-[13px]">
-						$ open youtube.com/{handle}
-					</span>
-					<span class="absolute inset-0 m-auto grid h-12 w-[68px] place-items-center rounded-2xl bg-[#ff0033] text-white">
-						<svg aria-hidden="true" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
-					</span>
-					<span class="absolute start-4 bottom-3.5 text-sm font-semibold text-white">{handle}</span>
+					<ArtA handle={handle} />
 					<span class="sr-only">Mở kênh YouTube</span>
 				</a>
 			)

@@ -1,0 +1,53 @@
+---
+// Phương án A: khung video giả, nút play đỏ, thanh tiến trình kiểu terminal
+const { handle } = Astro.props;
+---
+
+<svg aria-hidden="true" class="yt-art yt-a absolute inset-0 h-full w-full" font-family="var(--font-mono), ui-monospace, monospace" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 225">
+	<defs>
+		<pattern height="6" id="a-scan" patternUnits="userSpaceOnUse" width="6"><path d="M0 .5h6" stroke="#fff" stroke-opacity=".035"></path></pattern>
+	</defs>
+	<rect fill="url(#a-scan)" height="225" width="400"></rect>
+	<!-- title bar -->
+	<g fill="#5eead4" font-size="10">
+		<circle cx="18" cy="18" fill="#ff5f57" r="3.5"></circle><circle cx="30" cy="18" fill="#febc2e" r="3.5"></circle><circle cx="42" cy="18" fill="#28c840" r="3.5"></circle>
+		<text fill-opacity=".6" x="58" y="21.5">~/demo.mp4</text>
+		<text fill-opacity=".6" text-anchor="end" x="382" y="21.5">1080p</text>
+	</g>
+	<!-- code lines in the "video" -->
+	<g class="a-lines" fill="#5eead4" font-size="10.5">
+		<text fill-opacity=".55" x="22" y="58">$ nmap -sV target.lab</text>
+		<text fill-opacity=".35" x="22" y="74">22/tcp   open  ssh</text>
+		<text fill-opacity=".35" x="22" y="90">443/tcp  open  https</text>
+		<text fill-opacity=".55" x="22" y="110">$ ./exploit --poc<tspan class="a-cursor">▍</tspan></text>
+	</g>
+	<!-- play button -->
+	<g class="a-play">
+		<rect fill="#ff0033" height="40" rx="11" width="58" x="171" y="76"></rect>
+		<path d="M193 87v18l16-9z" fill="#fff"></path>
+	</g>
+	<!-- terminal progress bar -->
+	<g font-size="10.5">
+		<text fill="#fff" fill-opacity=".85" x="22" y="187">▶ 03:12</text>
+		<rect fill="#fff" fill-opacity=".14" height="4" rx="2" width="236" x="84" y="180"></rect>
+		<rect class="a-bar" fill="#34d399" height="4" rx="2" width="96" x="84" y="180"></rect>
+		<circle class="a-knob" cx="180" cy="182" fill="#fff" r="5"></circle>
+		<text fill="#fff" fill-opacity=".5" text-anchor="end" x="380" y="187">12:30</text>
+	</g>
+	<text fill="#fff" font-size="12" font-weight="700" x="22" y="210">{handle}</text>
+</svg>
+
+<style>
+	.a-cursor { animation: a-blink 1s steps(1) infinite; fill: #34d399; }
+	.a-play { transform-box: fill-box; transform-origin: center; transition: transform 0.25s var(--ease-out, ease); }
+	.a-bar { transition: width 1.2s var(--ease-out, ease); }
+	.a-knob { transition: cx 1.2s var(--ease-out, ease); }
+	:global(.yt-placeholder:hover) .a-play { transform: scale(1.12); }
+	:global(.yt-placeholder:hover) .a-bar { width: 170px; }
+	:global(.yt-placeholder:hover) .a-knob { cx: 254px; }
+	@keyframes a-blink { 50% { opacity: 0; } }
+	@media (prefers-reduced-motion: reduce) {
+		.a-cursor { animation: none; }
+		.a-play, .a-bar, .a-knob { transition: none; }
+	}
+</style>
