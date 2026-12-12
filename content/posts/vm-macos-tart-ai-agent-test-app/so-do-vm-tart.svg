@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Vòng đời một lần test trong VM macOS bằng Tart</title>
+  <desc id="d">Một ảnh gốc khoảng 88 GB. Mỗi lần test clone một bản sạch bằng copy-on-write, boot khoảng 46 giây, agent test qua VNC, xong thì xoá clone. Ảnh gốc không đổi.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+  <rect width="900" height="300" rx="18" fill="#f8fafc"/>
+  <g font-size="13" text-anchor="middle">
+    <rect x="25" y="70" width="170" height="100" rx="12" fill="#e0e7ff" stroke="#6366f1"/>
+    <text x="110" y="98" font-size="12" fill="#4338ca" font-weight="700">ẢNH GỐC</text>
+    <text x="110" y="122" font-size="17" font-weight="800" fill="#312e81">~88 GB</text>
+    <text x="110" y="146" fill="#334155">macOS + Xcode + công cụ</text>
+
+    <rect x="240" y="70" width="170" height="100" rx="12" fill="#e0f2fe" stroke="#0ea5e9"/>
+    <text x="325" y="98" font-size="12" fill="#0369a1" font-weight="700">1 · CLONE</text>
+    <text x="325" y="122" font-size="17" font-weight="800" fill="#0c4a6e">bản sạch</text>
+    <text x="325" y="146" fill="#334155">copy-on-write APFS</text>
+
+    <rect x="455" y="70" width="170" height="100" rx="12" fill="#dcfce7" stroke="#22c55e"/>
+    <text x="540" y="98" font-size="12" fill="#15803d" font-weight="700">2 · BOOT + TEST</text>
+    <text x="540" y="122" font-size="17" font-weight="800" fill="#14532d">~46 giây</text>
+    <text x="540" y="146" fill="#334155">agent điều khiển qua VNC</text>
+
+    <rect x="670" y="70" width="205" height="100" rx="12" fill="#fee2e2" stroke="#ef4444"/>
+    <text x="772" y="98" font-size="12" fill="#b91c1c" font-weight="700">3 · XOÁ CLONE</text>
+    <text x="772" y="122" font-size="17" font-weight="800" fill="#7f1d1d">không để rác</text>
+    <text x="772" y="146" fill="#334155">lần sau lại từ bản sạch</text>
+  </g>
+  <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#a)">
+    <line x1="195" y1="120" x2="236" y2="120"/>
+    <line x1="410" y1="120" x2="451" y2="120"/>
+    <line x1="625" y1="120" x2="666" y2="120"/>
+    <path d="M772 170 V230 H110 V174"/>
+  </g>
+  <text x="450" y="252" font-size="13" text-anchor="middle" fill="#475569">Ảnh gốc giữ nguyên · tối đa 2 VM macOS chạy cùng lúc</text>
+</svg>
