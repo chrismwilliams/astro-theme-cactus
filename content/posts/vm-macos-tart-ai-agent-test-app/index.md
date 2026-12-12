@@ -50,12 +50,16 @@ Câu hỏi đầu tiên của mình: Apple đã có [công cụ `container`](htt
 
 Câu trả lời ngắn: **`container` chạy Linux bên trong**. Nó tạo các VM Linux nhẹ để chạy container image kiểu OCI. Rất hợp cho backend, CLI, dịch vụ web. Nhưng một app **SwiftUI** cần macOS thật: AppKit, Finder, quyền truy cập file, menu bar. Không có cái nào trong số đó tồn tại trong một guest Linux.
 
+<div style="overflow-x:auto">
+
 | Tiêu chí | Apple `container` | Tart |
 |---|---|---|
 | Hệ điều hành bên trong | Linux | **macOS** (và Linux) |
 | Nền tảng ảo hoá | Virtualization.framework | Virtualization.framework |
 | Hợp với | Dịch vụ, CLI, backend | **App macOS native**, CI cho Xcode |
 | Chạy app SwiftUI | Không | Có |
+
+</div>
 
 Vậy nên mình chọn [Tart](https://tart.run).
 
