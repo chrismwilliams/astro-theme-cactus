@@ -102,3 +102,20 @@ export function satteriExternalLinksPlugin(): HastPluginDefinition {
 		},
 	};
 }
+
+export function satteriTableWrapPlugin(): HastPluginDefinition {
+	return {
+		name: "cactus-table-wrap",
+		element: {
+			filter: ["table"],
+			visit(node) {
+				return {
+					type: "element",
+					tagName: "div",
+					properties: { className: ["table-wrap"] },
+					children: [node],
+				};
+			},
+		},
+	};
+}

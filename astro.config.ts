@@ -15,6 +15,7 @@ import {
 	satteriExternalLinksPlugin,
 	satteriFootnoteLabelPlugin,
 	satteriReadingTimePlugin,
+	satteriTableWrapPlugin,
 	satteriUnwrapImagesPlugin,
 } from "./src/plugins/satteri";
 import { expressiveCodeOptions, siteConfig } from "./src/site.config";
@@ -83,6 +84,7 @@ export default defineConfig({
 				satteriAutolinkHeadingsPlugin(),
 				satteriFootnoteLabelPlugin(),
 				satteriExternalLinksPlugin(),
+				satteriTableWrapPlugin(),
 			],
 		}),
 	},

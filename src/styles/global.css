@@ -189,3 +189,18 @@ html[data-focus="true"] #post-root {
 .prose :where(code)::after {
 	content: none;
 }
+
+/* tables scroll horizontally inside their own box instead of widening the page */
+.table-wrap {
+	overflow-x: auto;
+	margin-block: 2em;
+	/* edge shadows show only while there is more to scroll in that direction */
+	background:
+		linear-gradient(to right, var(--color-global-bg) 30%, transparent) left center / 2rem 100% no-repeat local,
+		linear-gradient(to left, var(--color-global-bg) 30%, transparent) right center / 2rem 100% no-repeat local,
+		radial-gradient(farthest-side at 0 50%, color-mix(in oklab, var(--color-global-text) 28%, transparent), transparent) left center / 0.9rem 100% no-repeat scroll,
+		radial-gradient(farthest-side at 100% 50%, color-mix(in oklab, var(--color-global-text) 28%, transparent), transparent) right center / 0.9rem 100% no-repeat scroll;
+}
+.table-wrap > table {
+	margin-block: 0;
+}
