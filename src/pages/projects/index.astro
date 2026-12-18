@@ -182,6 +182,12 @@ const galleries = await Promise.all(
 										<Icon aria-hidden="true" class="h-5 w-5" name="mdi:github" />
 										Xem trên GitHub
 									</a>
+									{p.links?.map((l) => (
+										<a class="btn pj-btn-ghost" href={l.href} rel="noopener" target="_blank">
+											<Icon aria-hidden="true" class="h-5 w-5" name={l.icon} />
+											{l.label}
+										</a>
+									))}
 									{shots.length > 0 && (
 										<button class="btn pj-btn-ghost" data-zoom="0" type="button">
 											<Icon aria-hidden="true" class="h-5 w-5" name="tabler:photo" />

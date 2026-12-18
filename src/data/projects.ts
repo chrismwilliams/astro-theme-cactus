@@ -39,6 +39,14 @@ export interface ProjectFeature {
 	text: string;
 }
 
+/** Extra store / download link shown next to the GitHub button */
+export interface ProjectLink {
+	label: string;
+	href: string;
+	/** Iconify name, e.g. "mdi:microsoft-windows" */
+	icon: string;
+}
+
 export interface Project {
 	/** URL fragment on /projects/ (#slug) and the folder name shown in the terminal */
 	slug: string;
@@ -56,6 +64,8 @@ export interface Project {
 	/** Operating systems it runs on natively (counted in the stats strip) */
 	os: string[];
 	github: string;
+	/** Optional store / download buttons rendered after "Xem trên GitHub" */
+	links?: ProjectLink[];
 	tags: string[];
 	/** Optional logo path under /public (e.g. /images/projects/x.svg) */
 	logo?: string;
@@ -94,6 +104,13 @@ export const projects: Project[] = [
 		],
 		brand: { from: "#0B847B", to: "#B4615A" },
 		github: "https://github.com/datntpro/ai-disk-keeper",
+		links: [
+			{
+				href: "https://apps.microsoft.com/detail/9nw871pkntkm",
+				icon: "mdi:microsoft-windows",
+				label: "Tải trên Microsoft Store",
+			},
+		],
 		logo: "/images/projects/ai-disk-keeper.svg",
 		name: "AI Disk Keeper",
 		os: ["macOS"],
